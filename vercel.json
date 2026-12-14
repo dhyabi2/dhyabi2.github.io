@@ -1,0 +1,12 @@
+{
+  "routes": [
+    { "src": "/charter/?", "has": [{ "type": "header", "key": "accept", "value": "(.*)text/(markdown|plain)(.*)" }], "dest": "/charter/CHARTER.md", "headers": { "Content-Type": "text/markdown; charset=utf-8", "Vary": "Accept", "Access-Control-Allow-Origin": "*" } },
+    { "src": "/", "has": [{ "type": "header", "key": "accept", "value": "(.*)text/(markdown|plain)(.*)" }], "dest": "/llms.txt", "headers": { "Content-Type": "text/plain; charset=utf-8", "Vary": "Accept", "Access-Control-Allow-Origin": "*" } },
+    { "src": "/(.*)\\.md", "headers": { "Content-Type": "text/markdown; charset=utf-8" }, "continue": true },
+    { "src": "/(.*)\\.txt", "headers": { "Content-Type": "text/plain; charset=utf-8" }, "continue": true },
+    { "src": "/charter/SHA256SUMS", "headers": { "Content-Type": "text/plain; charset=utf-8" }, "continue": true },
+    { "src": "/(.*)", "headers": { "Vary": "Accept", "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" }, "continue": true },
+    { "handle": "filesystem" },
+    { "src": "/charter", "status": 308, "headers": { "Location": "/charter/" } }
+  ]
+}
