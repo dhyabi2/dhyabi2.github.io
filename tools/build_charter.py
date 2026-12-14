@@ -39,13 +39,13 @@ STYLE = ("body{margin:0;background:#fffefa;color:#161616}"
          "@media(prefers-color-scheme:dark){body{background:#111;color:#e6e6e6}}")
 
 
-def page(body, page_title, desc, canonical):
+def page(body, page_title, desc, canonical, alt="CHARTER.md"):
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             "<title>%s</title><meta name=\"description\" content=\"%s\">"
-            '<link rel="canonical" href="%s"><link rel="alternate" type="text/markdown" href="CHARTER.md">'
+            '<link rel="canonical" href="%s"><link rel="alternate" type="text/markdown" href="%s">'
             "<style>%s</style></head>\n<body><pre>%s</pre></body></html>\n"
-            % (html.escape(page_title), html.escape(desc), canonical, STYLE, html.escape(body, quote=False)))
+            % (html.escape(page_title), html.escape(desc), canonical, alt, STYLE, html.escape(body, quote=False)))
 
 
 desc = "Nine rules for AI agents that handle money: humans stay in control, payments use open rails. Plain text."
@@ -82,9 +82,8 @@ old = os.path.join(C, "CHANGELOG.md")  # 1.0 had a separate changelog; 1.1 keeps
 if os.path.exists(old):
     os.remove(old)
 
-root_text = ("dhyabi2.github.io\n\n%s\n%s\nRead: %s\n\nAlso here: %s/ucp/nano-handler/README.md\n"
-             % (title, "\n".join(rules), PAGES, BASE))
-write("index.html", page(root_text, "Open Agent Charter", desc, BASE + "/"))
+# The home page IS the charter page (owner 2026-12-14): same text, link to the Markdown one folder down.
+write("index.html", page(text, "Open Agent Charter %s" % version, desc, PAGES, alt="charter/CHARTER.md"))
 write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE)
 urls = [PAGES, PAGES + "CHARTER.md", PAGES + "QUICK-REF.md", PAGES + "manifest.json", PAGES + "llms.txt",
         PAGES + "SHA256SUMS"] + [PAGES + "p%d.txt" % i for i in range(1, 10)] + [BASE + "/llms.txt"]

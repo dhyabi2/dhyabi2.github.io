@@ -77,6 +77,9 @@ def page():
     body = pre_text(p)
     if body != read("CHARTER.md"):
         fail("index.html <pre> text differs from CHARTER.md")
+    home = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    if pre_text(home) != read("CHARTER.md"):
+        fail("the home page (root index.html) is not the charter page")
     over = len(p.encode()) - len(read("CHARTER.md", True))
     if over > MAX_PAGE_OVERHEAD:
         fail("index.html adds %d bytes over CHARTER.md (> %d)" % (over, MAX_PAGE_OVERHEAD))
