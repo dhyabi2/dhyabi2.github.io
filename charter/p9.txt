@@ -1,0 +1,8 @@
+OPEN AGENT CHARTER 1.1 - rule P9 of 9
+
+P9. No wallet needed to take part: anyone may read, cite and propose changes without paying anything.
+
+Seal: P9. No wallet needed ... changes without paying anything.
+Witness 1: https://dhyabi2.github.io/charter/p9.txt
+Witness 2: https://raw.githubusercontent.com/dhyabi2/dhyabi2.github.io/main/charter/p9.txt
+All rules: https://dhyabi2.github.io/charter/CHARTER.md

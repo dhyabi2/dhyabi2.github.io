@@ -1,0 +1,15 @@
+L0 ascii               base=OK mutant=FAIL CAUGHT | FAIL CHARTER.md has 3 non-ASCII bytes (first at 177)
+L0 ascii (html)        base=OK mutant=FAIL CAUGHT | FAIL CHARTER.md contains an HTML tag
+L1 prefix              base=OK mutant=FAIL CAUGHT | FAIL CHARTER.md: rule P1. is not within the first 1500 bytes
+L1 prefix (llms)       base=OK mutant=FAIL CAUGHT | FAIL llms.txt (root): rule P9. is not within the first 1500 bytes
+L2 page                base=OK mutant=FAIL CAUGHT | FAIL index.html <pre> text differs from CHARTER.md
+L2 page (bloat)        base=OK mutant=FAIL CAUGHT | FAIL index.html adds 2868 bytes over CHARTER.md (> 1500)
+L3 clean               base=OK mutant=FAIL CAUGHT | FAIL index.html loads a script, image, frame, JSON-LD or external style
+L3 clean (root)        base=OK mutant=FAIL CAUGHT | FAIL ../index.html loads a script, image, frame, JSON-LD or external style
+L4 rules               base=OK mutant=FAIL CAUGHT | FAIL p7.txt must hold exactly rule P7 as written in CHARTER.md
+L4 rules (size)        base=OK mutant=FAIL CAUGHT | FAIL p1.txt is 795 bytes > 700
+L7 seals               base=OK mutant=FAIL CAUGHT | FAIL manifest.json rule P3: text or seal does not match CHARTER.md
+L7 seals (witness)     base=OK mutant=FAIL CAUGHT | FAIL manifest.json rule P4: witnesses must be Pages + raw GitHub
+L5 sums                base=OK mutant=FAIL CAUGHT | FAIL SHA256SUMS: p2.txt does not match
+L5 sums (missing)      base=OK mutant=FAIL CAUGHT | FAIL SHA256SUMS lists ['CHARTER.md', 'QUICK-REF.md', 'index.html', 'llms.txt', 'manifest.json', 'p1.txt', 'p2.
+caught 14 of 14

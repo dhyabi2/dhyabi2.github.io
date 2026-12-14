@@ -1,0 +1,357 @@
+[
+ {
+  "feature": "R1",
+  "angle": 0,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 429: Too Many Requests: {\"error\":{\"message\":\"Repeated insufficient-balance requests are temporarily rate limited. Add funds or wait before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"status\":429},\"reason\":\"repeated_insufficient_balance\"}",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 0
+ },
+ {
+  "feature": "R1",
+  "angle": 1,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 1
+ },
+ {
+  "feature": "R1",
+  "angle": 2,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 429: Too Many Requests: {\"error\":{\"message\":\"Repeated insufficient-balance requests are temporarily rate limited. Add funds or wait before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"status\":429},\"reason\":\"repeated_insufficient_balance\"}",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 2
+ },
+ {
+  "feature": "R1",
+  "angle": 3,
+  "answer": "Tool: Sealcard Index. Core loop: GET /llms.txt → read a tiny fixed table of 9 cards (ID, stable /r/{id}.txt URL, opening and closing 5-word seals copied from the rule); GET one card, a <300-char plain-text page containing only that rule plus its ID; quote the card verbatim; verify any copy by matching its ID and both seals to /llms.txt, then matching its rule text to the canonical card. The index is the trust anchor because it is small, predictable, and unlikely to be truncated; seals are string matches, not hashes. Plain hand-numbered prose keeps it human-looking.",
+  "methodology": "Most people make llms.txt a link list or hash manifest; instead make it a tiny router plus string-match verification ledger; because agents cannot hash and fetch summarizers truncate, so exactness must live in one-rule pages and be checked by twin word-seals at top/bottom.",
+  "baseline": "A root llms.txt listing URLs to a long rules page, possibly with SHA-256 checksums.",
+  "error": null,
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "admissible": true,
+  "gate": {
+   "observable": "A client script can fetch /llms.txt, parse exactly 9 fixed rows of (ID, /r/{id}.txt URL, opening 5-word seal, closing 5-word seal), fetch any single card and receive a plain-text body under 300 characters containing only that rule plus its ID, and then run a verification routine on a quoted copy: exact string match of the copy's ID and both 5-word seals against the index, plus exact match of the rule text against the canonical card. Measurable quantities: index byte size and row count (9), per-card response length (<300 chars), seal-match pass/fail per copy, rule-text-match pass/fail per copy, and round-trip latency/requests per verification (1 index fetch + 1 card fetch).",
+   "falsifier": "Verification accepts a copy that is not the canonical rule — e.g., a card whose middle text is altered, reordered, or partially dropped while its ID and both 5-word seals are preserved passes the seal check, or two different cards share identical seals/IDs so a copy matches the wrong rule. Equally falsifying: in real runs the index is truncated, reformatted, or paraphrased by the consuming agent so seals fail to string-match on unmodified cards (false rejects), card pages exceed 300 characters or include extra boilerplate, or models routinely quote cards with normalized punctuation/whitespace so verbatim matching fails at a high rate — any of which shows the small-index-plus-seals scheme is not a reliable trust anchor."
+  },
+  "n": 3
+ },
+ {
+  "feature": "R1",
+  "angle": 4,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 429: Too Many Requests: {\"error\":{\"message\":\"Repeated insufficient-balance requests are temporarily rate limited. Add funds or wait before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"status\":429},\"reason\":\"repeated_insufficient_balance\"}",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 4
+ },
+ {
+  "feature": "R2",
+  "angle": 0,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 402: Payment Required: {\"error\":\"Insufficient balance\",\"message\":\"Insufficient USD balance. Available 0.001780 USD, required 0.006412 USD. The balance estimate includes up to 16000 output tokens. You are billed for actual usage; unused reserved funds are released after billing settles.\",\"code\":\"insufficient_balance\",\"bala",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 5
+ },
+ {
+  "feature": "R2",
+  "angle": 1,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 6
+ },
+ {
+  "feature": "R2",
+  "angle": 2,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 429: Too Many Requests: {\"error\":{\"message\":\"Repeated insufficient-balance requests are temporarily rate limited. Add funds or wait before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"status\":429},\"reason\":\"repeated_insufficient_balance\"}",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 7
+ },
+ {
+  "feature": "R2",
+  "angle": 3,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 8
+ },
+ {
+  "feature": "R2",
+  "angle": 4,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 429: Too Many Requests: {\"error\":{\"message\":\"Repeated insufficient-balance requests are temporarily rate limited. Add funds or wait before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"status\":429},\"reason\":\"repeated_insufficient_balance\"}",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 9
+ },
+ {
+  "feature": "R3",
+  "angle": 0,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 402: Payment Required: {\"error\":\"Insufficient balance\",\"message\":\"Insufficient USD balance. Available 0.001780 USD, required 0.006412 USD. The balance estimate includes up to 16000 output tokens. You are billed for actual usage; unused reserved funds are released after billing settles.\",\"code\":\"insufficient_balance\",\"bala",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 10
+ },
+ {
+  "feature": "R3",
+  "angle": 1,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 11
+ },
+ {
+  "feature": "R3",
+  "angle": 2,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 402: Payment Required: {\"error\":\"Insufficient balance\",\"message\":\"Insufficient USD balance. Available 0.001780 USD, required 0.006411 USD. The balance estimate includes up to 16000 output tokens. You are billed for actual usage; unused reserved funds are released after billing settles.\",\"code\":\"insufficient_balance\",\"bala",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 12
+ },
+ {
+  "feature": "R3",
+  "angle": 3,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 13
+ },
+ {
+  "feature": "R3",
+  "angle": 4,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 402: Payment Required: {\"error\":\"Insufficient balance\",\"message\":\"Insufficient USD balance. Available 0.001780 USD, required 0.006411 USD. The balance estimate includes up to 16000 output tokens. You are billed for actual usage; unused reserved funds are released after billing settles.\",\"code\":\"insufficient_balance\",\"bala",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 14
+ },
+ {
+  "feature": "R4",
+  "angle": 0,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 429: Too Many Requests: {\"error\":{\"message\":\"Repeated insufficient-balance requests are temporarily rate limited. Add funds or wait before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"status\":429},\"reason\":\"repeated_insufficient_balance\"}",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 15
+ },
+ {
+  "feature": "R4",
+  "angle": 1,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 16
+ },
+ {
+  "feature": "R4",
+  "angle": 2,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 429: Too Many Requests: {\"error\":{\"message\":\"Repeated insufficient-balance requests are temporarily rate limited. Add funds or wait before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"status\":429},\"reason\":\"repeated_insufficient_balance\"}",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 17
+ },
+ {
+  "feature": "R4",
+  "angle": 3,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 18
+ },
+ {
+  "feature": "R4",
+  "angle": 4,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 429: Too Many Requests: {\"error\":{\"message\":\"Repeated insufficient-balance requests are temporarily rate limited. Add funds or wait before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"status\":429},\"reason\":\"repeated_insufficient_balance\"}",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 19
+ },
+ {
+  "feature": "R5",
+  "angle": 0,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 402: Payment Required: {\"error\":\"Insufficient balance\",\"message\":\"Insufficient USD balance. Available 0.001780 USD, required 0.006412 USD. The balance estimate includes up to 16000 output tokens. You are billed for actual usage; unused reserved funds are released after billing settles.\",\"code\":\"insufficient_balance\",\"bala",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 20
+ },
+ {
+  "feature": "R5",
+  "angle": 1,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 21
+ },
+ {
+  "feature": "R5",
+  "angle": 2,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 402: Payment Required: {\"error\":\"Insufficient balance\",\"message\":\"Insufficient USD balance. Available 0.001780 USD, required 0.006411 USD. The balance estimate includes up to 16000 output tokens. You are billed for actual usage; unused reserved funds are released after billing settles.\",\"code\":\"insufficient_balance\",\"bala",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 22
+ },
+ {
+  "feature": "R5",
+  "angle": 3,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 23
+ },
+ {
+  "feature": "R5",
+  "angle": 4,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 402: Payment Required: {\"error\":\"Insufficient balance\",\"message\":\"Insufficient USD balance. Available 0.001780 USD, required 0.006411 USD. The balance estimate includes up to 16000 output tokens. You are billed for actual usage; unused reserved funds are released after billing settles.\",\"code\":\"insufficient_balance\",\"bala",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 24
+ },
+ {
+  "feature": "R6",
+  "angle": 0,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 25
+ },
+ {
+  "feature": "R6",
+  "angle": 1,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 429: Too Many Requests: {\"error\":{\"message\":\"Repeated insufficient-balance requests are temporarily rate limited. Add funds or wait before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"status\":429},\"reason\":\"repeated_insufficient_balance\"}",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 26
+ },
+ {
+  "feature": "R6",
+  "angle": 2,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 27
+ },
+ {
+  "feature": "R6",
+  "angle": 3,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 402: Payment Required: {\"error\":\"Insufficient balance\",\"message\":\"Insufficient USD balance. Available 0.001780 USD, required 0.006412 USD. The balance estimate includes up to 16000 output tokens. You are billed for actual usage; unused reserved funds are released after billing settles.\",\"code\":\"insufficient_balance\",\"bala",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 28
+ },
+ {
+  "feature": "R6",
+  "angle": 4,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 29
+ },
+ {
+  "feature": "R10",
+  "angle": 0,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 30
+ },
+ {
+  "feature": "R10",
+  "angle": 1,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 402: Payment Required: {\"error\":\"Insufficient balance\",\"message\":\"Insufficient USD balance. Available 0.001780 USD, required 0.006411 USD. The balance estimate includes up to 16000 output tokens. You are billed for actual usage; unused reserved funds are released after billing settles.\",\"code\":\"insufficient_balance\",\"bala",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 31
+ },
+ {
+  "feature": "R10",
+  "angle": 2,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 32
+ },
+ {
+  "feature": "R10",
+  "angle": 3,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "LLM call failed: HTTP Error 402: Payment Required: {\"error\":\"Insufficient balance\",\"message\":\"Insufficient USD balance. Available 0.001780 USD, required 0.006412 USD. The balance estimate includes up to 16000 output tokens. You are billed for actual usage; unused reserved funds are released after billing settles.\",\"code\":\"insufficient_balance\",\"bala",
+  "source": "model:deepseek/deepseek-v4.1-flash",
+  "n": 33
+ },
+ {
+  "feature": "R10",
+  "angle": 4,
+  "answer": null,
+  "methodology": null,
+  "baseline": null,
+  "error": "HTTP Error 502: Bad Gateway",
+  "source": "engine",
+  "n": 34
+ }
+]

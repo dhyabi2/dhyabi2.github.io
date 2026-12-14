@@ -1,0 +1,289 @@
+{
+ "goal": "Rebuild the Open Agent Charter site so every AI agent can read it completely (fetch tools, converters, truncation, no code execution), with a minimal non-slop design and a never-done-before verification mechanism; every requirement is a verified law",
+ "repo": "/private/tmp/claude-501/-Users-mac-NanoVirus/b139d4c2-f41d-42ee-882a-d45bbf757f0d/scratchpad/ghio",
+ "created": "2026-12-14T16:53:36+00:00",
+ "base_commit": "8549cca6373770c1b4fa66b8adbdbf889f889f97",
+ "ledger_id": "e801eef0fd876049",
+ "laws": [
+  {
+   "id": "L0",
+   "block": 1.0,
+   "statement": "CHARTER.md is plain ASCII with no HTML tags and at most 12,000 bytes.",
+   "test": "check_charter ascii",
+   "scope": [
+    "charter/CHARTER.md",
+    "tools/check_charter.py"
+   ],
+   "oracle": "python3 tools/check_charter.py ascii",
+   "expect": "^OK ascii",
+   "source": null,
+   "grounding": "oracle",
+   "version": 1,
+   "minted": "2026-12-14T16:59:53+00:00"
+  },
+  {
+   "id": "L1",
+   "block": 1.0,
+   "statement": "All nine rule lines appear within the first 1,500 bytes of CHARTER.md, the page text, both llms.txt files and QUICK-REF.md.",
+   "test": "check_charter prefix",
+   "scope": [
+    "charter/CHARTER.md",
+    "charter/QUICK-REF.md",
+    "charter/llms.txt",
+    "llms.txt",
+    "tools/build_charter.py"
+   ],
+   "oracle": "python3 tools/check_charter.py prefix",
+   "expect": "^OK prefix",
+   "source": null,
+   "grounding": "oracle",
+   "version": 1,
+   "minted": "2026-12-14T16:59:54+00:00"
+  },
+  {
+   "id": "L2",
+   "block": 2.0,
+   "statement": "The page is the file: index.html holds one pre whose text equals CHARTER.md, adding at most 1,500 bytes.",
+   "test": "check_charter page",
+   "scope": [
+    "charter/index.html",
+    "tools/build_charter.py"
+   ],
+   "oracle": "python3 tools/check_charter.py page",
+   "expect": "^OK page",
+   "source": null,
+   "grounding": "oracle",
+   "version": 1,
+   "minted": "2026-12-14T16:59:54+00:00"
+  },
+  {
+   "id": "L3",
+   "block": 2.0,
+   "statement": "Neither page loads a script, JSON-LD, image, frame or external stylesheet.",
+   "test": "check_charter clean",
+   "scope": [
+    "charter/index.html",
+    "index.html"
+   ],
+   "oracle": "python3 tools/check_charter.py clean",
+   "expect": "^OK clean",
+   "source": null,
+   "grounding": "oracle",
+   "version": 1,
+   "minted": "2026-12-14T16:59:54+00:00"
+  },
+  {
+   "id": "L4",
+   "block": 3.0,
+   "statement": "Each rule has its own file p1.txt to p9.txt, at most 700 bytes, holding that rule exactly as in CHARTER.md.",
+   "test": "check_charter rules",
+   "scope": [
+    "charter/p*.txt"
+   ],
+   "oracle": "python3 tools/check_charter.py rules",
+   "expect": "^OK rules",
+   "source": null,
+   "grounding": "oracle",
+   "version": 1,
+   "minted": "2026-12-14T16:59:54+00:00"
+  },
+  {
+   "id": "L5",
+   "block": 4.0,
+   "statement": "SHA256SUMS lists every published charter file with its correct SHA-256.",
+   "test": "check_charter sums",
+   "scope": [
+    "charter/SHA256SUMS"
+   ],
+   "oracle": "python3 tools/check_charter.py sums",
+   "expect": "^OK sums",
+   "source": null,
+   "grounding": "oracle",
+   "version": 1,
+   "minted": "2026-12-14T16:59:54+00:00"
+  },
+  {
+   "id": "L6",
+   "block": 4.0,
+   "statement": "Both witnesses, GitHub Pages and raw GitHub, serve twelve charter files byte-identical to the repository.",
+   "test": "check_charter live (network)",
+   "scope": [
+    "robots.txt",
+    "sitemap.xml"
+   ],
+   "oracle": "python3 tools/check_charter.py live",
+   "expect": "^OK live",
+   "source": null,
+   "grounding": "oracle",
+   "version": 1,
+   "minted": "2026-12-14T16:59:54+00:00"
+  },
+  {
+   "id": "L7",
+   "block": 3.0,
+   "statement": "manifest.json pairs every rule with its exact text, a seal and two witness URLs.",
+   "test": "check_charter seals",
+   "scope": [
+    "charter/manifest.json"
+   ],
+   "oracle": "python3 tools/check_charter.py seals",
+   "expect": "^OK seals",
+   "source": null,
+   "grounding": "oracle",
+   "version": 1,
+   "minted": "2026-12-14T16:59:58+00:00"
+  },
+  {
+   "id": "L8",
+   "block": 5.0,
+   "statement": "All nine rules survive html2text, markdownify and turndown conversion of the page verbatim, each on its own line.",
+   "test": "check_charter convert",
+   "scope": [
+    "charter/index.html"
+   ],
+   "oracle": "env TURNDOWN_DIR=/private/tmp/claude-501/-Users-mac-NanoVirus/b139d4c2-f41d-42ee-882a-d45bbf757f0d/scratchpad/ghio/../conv-node ../venv-conv/bin/python tools/check_charter.py convert",
+   "expect": "^OK convert",
+   "source": null,
+   "grounding": "oracle",
+   "version": 1,
+   "minted": "2026-12-14T17:01:44+00:00"
+  }
+ ],
+ "blocks": {
+  "1": {
+   "status": "pending",
+   "attempts": []
+  },
+  "2": {
+   "status": "pending",
+   "attempts": []
+  },
+  "3": {
+   "status": "pending",
+   "attempts": []
+  },
+  "4": {
+   "status": "pending",
+   "attempts": []
+  },
+  "5": {
+   "status": "pending",
+   "attempts": []
+  }
+ },
+ "deltas": [],
+ "waivers": [],
+ "contested": [],
+ "probe": null,
+ "events": [
+  {
+   "kind": "init",
+   "payload": {
+    "goal": "Rebuild the Open Agent Charter site so every AI agent can read it completely (fetch tools, converters, truncation, no code execution), with a minimal non-slop design and a never-done-before verification mechanism; every requirement is a verified law",
+    "spec": null
+   },
+   "at": "2026-12-14T16:53:36+00:00",
+   "prev": "genesis",
+   "receipt": "d26df660a10c07bea833c29d311c3f899e52c5187c2c69c54f85d2b4983d9ca2"
+  },
+  {
+   "kind": "mint",
+   "payload": {
+    "id": "L0",
+    "block": "1",
+    "statement_sha": "b096ccc2203eb38c1a3c221f4ac481e7b17db56d2710735325c097e9751d23b6"
+   },
+   "at": "2026-12-14T16:59:53+00:00",
+   "prev": "d26df660a10c07bea833c29d311c3f899e52c5187c2c69c54f85d2b4983d9ca2",
+   "receipt": "0975d1444f0fe9d65dc700854363a2444d38ac9bf4d7781ac2f3023cf6aff548"
+  },
+  {
+   "kind": "mint",
+   "payload": {
+    "id": "L1",
+    "block": "1",
+    "statement_sha": "9f36c6d99865f2713a9f0bcd49a10ec7ac2dbf6c2df5a64ad75138ec3460a698"
+   },
+   "at": "2026-12-14T16:59:54+00:00",
+   "prev": "0975d1444f0fe9d65dc700854363a2444d38ac9bf4d7781ac2f3023cf6aff548",
+   "receipt": "cc50ebd4b6f337cd9f859add19593f4ef79f7b245c7ff939792da933740c5817"
+  },
+  {
+   "kind": "mint",
+   "payload": {
+    "id": "L2",
+    "block": "2",
+    "statement_sha": "c676830b6868185fa00b7acf22bad7ae060c15f2a99b274f17eaaaa0af506814"
+   },
+   "at": "2026-12-14T16:59:54+00:00",
+   "prev": "cc50ebd4b6f337cd9f859add19593f4ef79f7b245c7ff939792da933740c5817",
+   "receipt": "3e02158393d6ba5b9ad0b50c4f251c5352b84d1c7d2d6c15424c944ee3dc5543"
+  },
+  {
+   "kind": "mint",
+   "payload": {
+    "id": "L3",
+    "block": "2",
+    "statement_sha": "969ce102cd40df6659b33bb46158bc5109934698c623fbfe63e2c986bf522716"
+   },
+   "at": "2026-12-14T16:59:54+00:00",
+   "prev": "3e02158393d6ba5b9ad0b50c4f251c5352b84d1c7d2d6c15424c944ee3dc5543",
+   "receipt": "c7243447cd1467ca74ed0c242fcf30bb3daf80ff4230cb9ea66ef75bd815dcab"
+  },
+  {
+   "kind": "mint",
+   "payload": {
+    "id": "L4",
+    "block": "3",
+    "statement_sha": "fd8d5072068b3f0c3c5fce514b69bea9d33c7fde00e9ef31ce973f9ddad20ed0"
+   },
+   "at": "2026-12-14T16:59:54+00:00",
+   "prev": "c7243447cd1467ca74ed0c242fcf30bb3daf80ff4230cb9ea66ef75bd815dcab",
+   "receipt": "388ab2392848cb7a47eef2ec58f1e9c31eadbdb8a9b8d3c2ac8040ae5f704d4c"
+  },
+  {
+   "kind": "mint",
+   "payload": {
+    "id": "L5",
+    "block": "4",
+    "statement_sha": "2e41fa6cba66666690fc4f6539a8481c8c1b2e43cd7987e56369251ca9b44ba4"
+   },
+   "at": "2026-12-14T16:59:54+00:00",
+   "prev": "388ab2392848cb7a47eef2ec58f1e9c31eadbdb8a9b8d3c2ac8040ae5f704d4c",
+   "receipt": "ef02b6889693ec90090ff77d258534a69cfffc3cebda71088b0e4ef1a3ca8011"
+  },
+  {
+   "kind": "mint",
+   "payload": {
+    "id": "L6",
+    "block": "4",
+    "statement_sha": "a7b54c549aa9d6c067343c2fb6d5a35a8468d8fd4b4e8180b2acee624bc00e87"
+   },
+   "at": "2026-12-14T16:59:54+00:00",
+   "prev": "ef02b6889693ec90090ff77d258534a69cfffc3cebda71088b0e4ef1a3ca8011",
+   "receipt": "02a0435d47684934c7d0fddadcf78a3651070ee12d4a5f66930ed13480ff971c"
+  },
+  {
+   "kind": "mint",
+   "payload": {
+    "id": "L7",
+    "block": "3",
+    "statement_sha": "c18581c68b196316827107ecd37712699e13ba662b098ab72ce5bea2a6ba6da7"
+   },
+   "at": "2026-12-14T16:59:58+00:00",
+   "prev": "02a0435d47684934c7d0fddadcf78a3651070ee12d4a5f66930ed13480ff971c",
+   "receipt": "bfcbbbcc0b96f2bdd7db0c293ede24061b12f7c516ddda293bfdcc3d5500e2cd"
+  },
+  {
+   "kind": "mint",
+   "payload": {
+    "id": "L8",
+    "block": "5",
+    "statement_sha": "93f13d63fad9cbe8d52076dcf1ae93713b5d3dd08696b689cf7dc017d2619082"
+   },
+   "at": "2026-12-14T17:01:44+00:00",
+   "prev": "bfcbbbcc0b96f2bdd7db0c293ede24061b12f7c516ddda293bfdcc3d5500e2cd",
+   "receipt": "3d16cea68cccff0bd2d26e8c2c23081f51f4b0d70f84ca41e741232752626209"
+  }
+ ]
+}

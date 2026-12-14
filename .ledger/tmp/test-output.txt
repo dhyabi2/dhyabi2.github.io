@@ -1,0 +1,8 @@
+OK convert: all 9 rules survive html2text, markdownify and turndown verbatim
+OK ascii: 6966 bytes, ASCII, no HTML
+OK prefix: all 9 rules within the first 1500 bytes of 5 files
+OK page: <pre> equals CHARTER.md; overhead 768 bytes
+OK clean: no script, JSON-LD, image, frame or external style
+OK rules: p1..p9.txt each hold their rule verbatim, <= 700 bytes
+OK seals: 9 rules with text, seal and two witnesses
+OK sums: 14 files match SHA256SUMS

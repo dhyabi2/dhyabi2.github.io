@@ -1,0 +1,7 @@
+[{"id":"R1","name":"llms.txt index","text":"One small predictable URL at the site root tells an agent where content is."},
+{"id":"R2","name":"Markdown twin of every page","text":"Agents skip HTML parsing and get the author's exact text."},
+{"id":"R3","name":"llms-full.txt single file","text":"The whole corpus in one fetch, no link following."},
+{"id":"R4","name":"Content negotiation","text":"Accept: text/markdown returns Markdown at the same URL; impossible on static GitHub Pages."},
+{"id":"R5","name":"RFC-style plain text with numbered sections","text":"Fixed-width ASCII, stable section numbers cited for decades."},
+{"id":"R6","name":"Published SHA256SUMS","text":"One standard command checks a copy; but agents with only a GET tool cannot hash."},
+{"id":"R10","name":"Inverted pyramid","text":"Most important text first so truncation and skimming keep it."}]
