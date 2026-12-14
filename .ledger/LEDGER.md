@@ -31,3 +31,18 @@ live law is checked against both witnesses after publishing. Laws are also minte
 | html2text | char 2,779 | char 72 |
 | markdownify | char 3,124 | char 100 |
 | turndown | char 5,569 | char 379 |
+
+## Probe (live, 2026-12-14T17:04:23Z)
+```
+PROVEN L0 ascii (live CHARTER.md)
+PROVEN L1 prefix (root llms.txt, first 1500 bytes only)
+PROVEN L2 page (live page pre == live CHARTER.md)
+PROVEN L3 clean (live root page)
+PROVEN L4 rules (p3.txt holds P3 verbatim)
+PROVEN L6 witnesses (p3.txt from Pages == raw GitHub)
+PROVEN L7 seal (P7 first/last 4 words, by word comparison)
+PROVEN L5 sums (live p9.txt and manifest.json hashed)
+PROVEN L8 convert (turndown on the live page)
+probe score: 9 of 9 laws proven
+```
+live law: OK live: 12 files identical on both witnesses
